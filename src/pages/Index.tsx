@@ -317,7 +317,7 @@ const Works = () => (
           <motion.a
             key={p.title}
             href={p.link}
-            target="_blank"
+            target={p.link.startsWith("#") ? undefined : "_blank"}
             rel="noreferrer"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
