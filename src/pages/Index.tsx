@@ -173,7 +173,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section id="home" ref={heroRef} className="relative h-screen min-h-[700px] overflow-hidden flex items-center justify-center text-center px-4">
+    <section id="home" ref={heroRef} className="relative min-h-screen overflow-hidden flex items-center justify-center text-center px-4 py-28 md:py-32">
       <video
         ref={videoRef}
         autoPlay
