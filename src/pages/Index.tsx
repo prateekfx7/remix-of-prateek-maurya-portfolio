@@ -205,7 +205,7 @@ const Hero = () => {
         <p className="blur-in text-sm md:text-base text-portfolio-muted max-w-md mb-12">
           Helping creators, startups, and businesses turn ideas into clean, high-impact digital experiences.
         </p>
-        <div className="blur-in inline-flex flex-wrap justify-center gap-4">
+        <div className="blur-in inline-flex flex-wrap justify-center gap-4 mb-12">
           <a
             href="#work"
             className="rounded-full text-sm px-7 py-3.5 bg-portfolio-text text-portfolio-bg hover:bg-portfolio-bg hover:text-portfolio-text transition-all hover:scale-105 relative group"
@@ -221,6 +221,25 @@ const Hero = () => {
             Reach out →
           </a>
         </div>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+          className="blur-in relative w-full max-w-md mx-auto rounded-3xl overflow-hidden border border-portfolio-stroke shadow-2xl shadow-black/40 aspect-[9/16]"
+        >
+          <video
+            src="/videos/intro.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute top-3 left-3 text-[10px] text-portfolio-text/90 bg-portfolio-bg/60 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider">
+            Intro
+          </div>
+        </motion.div>
       </div>
 
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3">
