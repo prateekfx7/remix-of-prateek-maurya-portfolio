@@ -4,7 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Hls from "hls.js";
 import { ArrowUpRight, Linkedin, Github, Instagram, Globe } from "lucide-react";
-import { Link } from "react-router-dom";
+
 import profilePhoto from "@/assets/profile-photo.png";
 import projectShakti from "@/assets/project-shakti.png";
 import projectReels from "@/assets/project-reels.png";
@@ -120,12 +120,12 @@ const Navbar = () => {
             {l.label}
           </a>
         ))}
-        <Link
-          to="/chat"
+        <a
+          href="#reels"
           className="text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-portfolio-muted hover:text-portfolio-text hover:bg-portfolio-stroke/50 transition-colors"
         >
-          Chat
-        </Link>
+          Reels
+        </a>
         <div className="w-px h-5 bg-portfolio-stroke mx-1 hidden sm:block" />
         <a href="#contact" className="relative group ml-1">
           <span className="absolute -inset-[2px] rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -173,7 +173,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section id="home" ref={heroRef} className="relative h-screen min-h-[700px] overflow-hidden flex items-center justify-center text-center px-4">
+    <section id="home" ref={heroRef} className="relative min-h-screen overflow-hidden flex items-center justify-center text-center px-4 py-28 md:py-32">
       <video
         ref={videoRef}
         autoPlay
@@ -205,7 +205,7 @@ const Hero = () => {
         <p className="blur-in text-sm md:text-base text-portfolio-muted max-w-md mb-12">
           Helping creators, startups, and businesses turn ideas into clean, high-impact digital experiences.
         </p>
-        <div className="blur-in inline-flex flex-wrap justify-center gap-4">
+        <div className="blur-in inline-flex flex-wrap justify-center gap-4 mb-12">
           <a
             href="#work"
             className="rounded-full text-sm px-7 py-3.5 bg-portfolio-text text-portfolio-bg hover:bg-portfolio-bg hover:text-portfolio-text transition-all hover:scale-105 relative group"
@@ -221,6 +221,25 @@ const Hero = () => {
             Reach out →
           </a>
         </div>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+          className="blur-in relative w-full max-w-md mx-auto rounded-3xl overflow-hidden border border-portfolio-stroke shadow-2xl shadow-black/40 aspect-[9/16]"
+        >
+          <video
+            src="/videos/intro.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute top-3 left-3 text-[10px] text-portfolio-text/90 bg-portfolio-bg/60 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider">
+            Intro
+          </div>
+        </motion.div>
       </div>
 
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3">
@@ -260,7 +279,7 @@ const projects = [
     title: "Video Edits & Reels",
     tag: "Video",
     image: projectReels,
-    link: "https://www.instagram.com/prateek.fx/",
+    link: "#reels",
     span: "md:col-span-7",
   },
 ];
@@ -298,7 +317,7 @@ const Works = () => (
           <motion.a
             key={p.title}
             href={p.link}
-            target="_blank"
+            target={p.link.startsWith("#") ? undefined : "_blank"}
             rel="noreferrer"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -335,6 +354,61 @@ const Works = () => (
     </div>
   </section>
 );
+
+// ============ Reels ============
+const reels = [
+  { src: "/videos/reel-nehr-szn.mp4", title: "Nehr SZN" },
+  { src: "/videos/reel-over-it.mp4", title: "Over It" },
+  { src: "/videos/reel-self-edit.mp4", title: "Self Edit" },
+  { src: "/videos/reel-naksha.mp4", title: "Naksha" },
+  { src: "/videos/reel-playback.mp4", title: "Playback" },
+  { src: "/videos/reel-extra.mp4", title: "Cut 06" },
+];
+
+const Reels = () => (
+  <section id="reels" className="bg-portfolio-bg py-12 md:py-20">
+    <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
+      <SectionHeader
+        eyebrow="Video Edits"
+        title="Reels &"
+        italicWord="edits"
+        subtext="A reel of cuts — rhythm, color, type, and timing. Tap any to play with sound."
+      />
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+        {reels.map((r, i) => (
+          <motion.div
+            key={r.src}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6, delay: i * 0.06 }}
+            className="group relative bg-portfolio-surface border border-portfolio-stroke rounded-2xl overflow-hidden aspect-[9/16]"
+          >
+            <video
+              src={r.src}
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
+              onMouseEnter={(e) => e.currentTarget.play().catch(() => {})}
+              onMouseLeave={(e) => {
+                e.currentTarget.pause();
+                e.currentTarget.currentTime = 0;
+              }}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute top-3 left-3 text-[10px] text-portfolio-text/90 bg-portfolio-bg/60 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider pointer-events-none">
+              {r.title}
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+
 
 // ============ Journal / About ============
 const About = () => (
@@ -485,6 +559,7 @@ const Index = () => {
       <Navbar />
       <Hero />
       <Works />
+      <Reels />
       <About />
       <ContactFooter />
     </div>
