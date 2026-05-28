@@ -355,6 +355,61 @@ const Works = () => (
   </section>
 );
 
+// ============ Reels ============
+const reels = [
+  { src: "/videos/reel-nehr-szn.mp4", title: "Nehr SZN" },
+  { src: "/videos/reel-over-it.mp4", title: "Over It" },
+  { src: "/videos/reel-self-edit.mp4", title: "Self Edit" },
+  { src: "/videos/reel-naksha.mp4", title: "Naksha" },
+  { src: "/videos/reel-playback.mp4", title: "Playback" },
+  { src: "/videos/reel-extra.mp4", title: "Cut 06" },
+];
+
+const Reels = () => (
+  <section id="reels" className="bg-portfolio-bg py-12 md:py-20">
+    <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
+      <SectionHeader
+        eyebrow="Video Edits"
+        title="Reels &"
+        italicWord="edits"
+        subtext="A reel of cuts — rhythm, color, type, and timing. Tap any to play with sound."
+      />
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+        {reels.map((r, i) => (
+          <motion.div
+            key={r.src}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6, delay: i * 0.06 }}
+            className="group relative bg-portfolio-surface border border-portfolio-stroke rounded-2xl overflow-hidden aspect-[9/16]"
+          >
+            <video
+              src={r.src}
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
+              onMouseEnter={(e) => e.currentTarget.play().catch(() => {})}
+              onMouseLeave={(e) => {
+                e.currentTarget.pause();
+                e.currentTarget.currentTime = 0;
+              }}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute top-3 left-3 text-[10px] text-portfolio-text/90 bg-portfolio-bg/60 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider pointer-events-none">
+              {r.title}
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+
+
 // ============ Journal / About ============
 const About = () => (
   <section id="journal" className="bg-portfolio-bg py-16 md:py-24">
