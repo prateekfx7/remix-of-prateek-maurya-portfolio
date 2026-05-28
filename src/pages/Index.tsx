@@ -279,7 +279,7 @@ const projects = [
     title: "Video Edits & Reels",
     tag: "Video",
     image: projectReels,
-    link: "https://www.instagram.com/prateek.fx/",
+    link: "#reels",
     span: "md:col-span-7",
   },
 ];
