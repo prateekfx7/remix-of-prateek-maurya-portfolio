@@ -11,7 +11,7 @@ import AboutPage from "./pages/AboutPage";
 import ServicesPage from "./pages/ServicesPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import PricingPage from "./pages/PricingPage";
-import ChatPage from "./pages/ChatPage";
+
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
