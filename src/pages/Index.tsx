@@ -559,6 +559,7 @@ const Index = () => {
       <Navbar />
       <Hero />
       <Works />
+      <Reels />
       <About />
       <ContactFooter />
     </div>
