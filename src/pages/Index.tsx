@@ -225,7 +225,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-          className="blur-in relative w-full max-w-md mx-auto rounded-3xl overflow-hidden border border-portfolio-stroke shadow-2xl shadow-black/40 aspect-[9/16]"
+          className="blur-in relative w-full max-w-2xl mx-auto rounded-3xl overflow-hidden border border-portfolio-stroke shadow-2xl shadow-black/40 aspect-video"
         >
           <video
             src="/videos/intro.mp4"
