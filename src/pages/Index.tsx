@@ -234,7 +234,7 @@ const Hero = () => {
             loop
             playsInline
             controls
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain bg-black"
           />
           <div className="absolute top-3 left-3 text-[10px] text-portfolio-text/90 bg-portfolio-bg/60 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider">
             Intro
