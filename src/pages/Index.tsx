@@ -382,7 +382,7 @@ const Reels = () => (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: i * 0.06 }}
-            className="group relative bg-portfolio-surface border border-portfolio-stroke rounded-2xl overflow-hidden aspect-[9/16]"
+            className="group relative bg-portfolio-surface border border-portfolio-stroke rounded-2xl overflow-hidden aspect-video transition-transform duration-500 hover:scale-[1.02] hover:border-portfolio-text/30 hover:shadow-2xl hover:shadow-black/40"
           >
             <video
               src={r.src}
@@ -396,10 +396,13 @@ const Reels = () => (
                 e.currentTarget.pause();
                 e.currentTarget.currentTime = 0;
               }}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain bg-black"
             />
             <div className="absolute top-3 left-3 text-[10px] text-portfolio-text/90 bg-portfolio-bg/60 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider pointer-events-none">
               {r.title}
+            </div>
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-100 group-hover:opacity-0 transition-opacity duration-300">
+              <div className="w-14 h-14 rounded-full bg-portfolio-text/90 text-portfolio-bg flex items-center justify-center text-xl">▶</div>
             </div>
           </motion.div>
         ))}
