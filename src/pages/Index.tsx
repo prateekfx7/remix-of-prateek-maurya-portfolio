@@ -120,12 +120,12 @@ const Navbar = () => {
             {l.label}
           </a>
         ))}
-        <Link
-          to="/chat"
+        <a
+          href="#reels"
           className="text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-portfolio-muted hover:text-portfolio-text hover:bg-portfolio-stroke/50 transition-colors"
         >
-          Chat
-        </Link>
+          Reels
+        </a>
         <div className="w-px h-5 bg-portfolio-stroke mx-1 hidden sm:block" />
         <a href="#contact" className="relative group ml-1">
           <span className="absolute -inset-[2px] rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity" />
