@@ -225,7 +225,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-          className="blur-in relative w-full max-w-2xl mx-auto rounded-3xl overflow-hidden border border-portfolio-stroke shadow-2xl shadow-black/40 aspect-video"
+          className="blur-in relative w-full max-w-2xl md:max-w-4xl lg:max-w-5xl mx-auto rounded-3xl overflow-hidden border border-portfolio-stroke shadow-2xl shadow-black/40 aspect-video"
         >
           <video
             src="/videos/intro.mp4"
@@ -382,7 +382,7 @@ const Reels = () => (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: i * 0.06 }}
-            className="group relative bg-portfolio-surface border border-portfolio-stroke rounded-2xl overflow-hidden aspect-video transition-transform duration-500 hover:scale-[1.02] hover:border-portfolio-text/30 hover:shadow-2xl hover:shadow-black/40"
+            className="group relative bg-portfolio-surface border border-portfolio-stroke rounded-2xl overflow-hidden aspect-[9/16] transition-transform duration-500 hover:scale-[1.02] hover:border-portfolio-text/30 hover:shadow-2xl hover:shadow-black/40"
           >
             <video
               src={r.src}
@@ -396,7 +396,7 @@ const Reels = () => (
                 e.currentTarget.pause();
                 e.currentTarget.currentTime = 0;
               }}
-              className="w-full h-full object-contain bg-black"
+              className="w-full h-full object-cover bg-black"
             />
             <div className="absolute top-3 left-3 text-[10px] text-portfolio-text/90 bg-portfolio-bg/60 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider pointer-events-none">
               {r.title}
