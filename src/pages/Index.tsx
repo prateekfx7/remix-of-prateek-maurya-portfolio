@@ -256,32 +256,46 @@ const Hero = () => {
 // ============ Selected Works ============
 const projects = [
   {
+    title: "Aegis",
+    tag: "Web",
+    image: projectAegis,
+    link: "https://aegis-prateekfx.vercel.app/",
+    span: "md:col-span-4",
+  },
+  {
     title: "Shakti AI",
     tag: "Web",
     image: projectShakti,
     link: "https://shaktiai.vercel.app/",
-    span: "md:col-span-7",
+    span: "md:col-span-4",
   },
   {
     title: "CityMind AI",
     tag: "Web",
     image: projectCityMind,
     link: "https://citymindaii.vercel.app/",
-    span: "md:col-span-5",
+    span: "md:col-span-4",
+  },
+  {
+    title: "SheShield Mesh",
+    tag: "Web",
+    image: projectSheShield,
+    link: "https://sheshieldmesh.vercel.app/",
+    span: "md:col-span-4",
   },
   {
     title: "She Shield AI",
     tag: "Web",
     image: projectSheShield,
     link: "https://sheshieldai.vercel.app/",
-    span: "md:col-span-5",
+    span: "md:col-span-4",
   },
   {
     title: "Video Edits & Reels",
     tag: "Video",
     image: projectReels,
     link: "#reels",
-    span: "md:col-span-7",
+    span: "md:col-span-4",
   },
 ];
 
