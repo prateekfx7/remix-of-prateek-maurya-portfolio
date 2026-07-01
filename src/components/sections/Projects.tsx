@@ -5,8 +5,18 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import projectShakti from "@/assets/project-shakti.png";
 import projectReels from "@/assets/project-reels.png";
+import projectAegis from "@/assets/project-aegis.png";
+import projectSheShield from "@/assets/project-sheshield.png";
 
 const projects = [
+  {
+    title: "Aegis",
+    description: "AI-powered predictive intelligence for secure, air-gapped MPLS and enterprise networks.",
+    tag: "Web",
+    image: projectAegis,
+    color: "from-cyan-500/20 to-blue-500/20",
+    link: "https://aegis-prateekfx.vercel.app/"
+  },
   {
     title: "Shakti AI",
     description: "AI-powered platform with modern design and seamless user experience.",
@@ -14,6 +24,14 @@ const projects = [
     image: projectShakti,
     color: "from-violet-500/20 to-indigo-500/20",
     link: "https://shaktiai.vercel.app/"
+  },
+  {
+    title: "SheShield Mesh",
+    description: "Offline-first safety mesh network that keeps emergency SOS alerts alive without internet.",
+    tag: "Web",
+    image: projectSheShield,
+    color: "from-purple-500/20 to-indigo-500/20",
+    link: "https://sheshieldmesh.vercel.app/"
   },
   {
     title: "Video Edits & Reels",
