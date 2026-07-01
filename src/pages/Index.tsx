@@ -6,6 +6,7 @@ import Hls from "hls.js";
 import { ArrowUpRight, Linkedin, Github, Instagram, Globe } from "lucide-react";
 
 import profilePhoto from "@/assets/profile-photo.png";
+import projectAegis from "@/assets/project-aegis.png";
 import projectShakti from "@/assets/project-shakti.png";
 import projectReels from "@/assets/project-reels.png";
 import projectCityMind from "@/assets/project-citymind.png";
@@ -255,32 +256,46 @@ const Hero = () => {
 // ============ Selected Works ============
 const projects = [
   {
+    title: "Aegis",
+    tag: "Web",
+    image: projectAegis,
+    link: "https://aegis-prateekfx.vercel.app/",
+    span: "md:col-span-4",
+  },
+  {
     title: "Shakti AI",
     tag: "Web",
     image: projectShakti,
     link: "https://shaktiai.vercel.app/",
-    span: "md:col-span-7",
+    span: "md:col-span-4",
   },
   {
     title: "CityMind AI",
     tag: "Web",
     image: projectCityMind,
     link: "https://citymindaii.vercel.app/",
-    span: "md:col-span-5",
+    span: "md:col-span-4",
+  },
+  {
+    title: "SheShield Mesh",
+    tag: "Web",
+    image: projectSheShield,
+    link: "https://sheshieldmesh.vercel.app/",
+    span: "md:col-span-4",
   },
   {
     title: "She Shield AI",
     tag: "Web",
     image: projectSheShield,
     link: "https://sheshieldai.vercel.app/",
-    span: "md:col-span-5",
+    span: "md:col-span-4",
   },
   {
     title: "Video Edits & Reels",
     tag: "Video",
     image: projectReels,
     link: "#reels",
-    span: "md:col-span-7",
+    span: "md:col-span-4",
   },
 ];
 
