@@ -6,6 +6,7 @@ import Hls from "hls.js";
 import { ArrowUpRight, Linkedin, Github, Instagram, Globe } from "lucide-react";
 
 import profilePhoto from "@/assets/profile-photo.png";
+import projectAegis from "@/assets/project-aegis.png";
 import projectShakti from "@/assets/project-shakti.png";
 import projectReels from "@/assets/project-reels.png";
 import projectCityMind from "@/assets/project-citymind.png";
