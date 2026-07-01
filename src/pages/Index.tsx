@@ -11,7 +11,6 @@ import projectShakti from "@/assets/project-shakti.png";
 import projectReels from "@/assets/project-reels.png";
 import projectCityMind from "@/assets/project-citymind.png";
 import projectSheShield from "@/assets/project-sheshield.png";
-import projectSheShieldAI from "@/assets/project-sheshieldai.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -287,7 +286,7 @@ const projects = [
   {
     title: "She Shield AI",
     tag: "Web",
-    image: projectSheShieldAI,
+    image: projectSheShield,
     link: "https://sheshieldai.vercel.app/",
     span: "md:col-span-4",
   },
