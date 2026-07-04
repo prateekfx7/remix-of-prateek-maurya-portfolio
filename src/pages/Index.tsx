@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Hls from "hls.js";
 import { ArrowUpRight, Linkedin, Github, Instagram, Globe } from "lucide-react";
+import { useHlsVideo } from "@/hooks/use-hls-video";
 
 import profilePhoto from "@/assets/profile-photo.png";
 import projectAegis from "@/assets/project-aegis.png";
@@ -142,23 +142,10 @@ const Navbar = () => {
 
 // ============ Hero ============
 const Hero = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoRef = useHlsVideo(HLS_SRC);
   const heroRef = useRef<HTMLDivElement>(null);
   const [roleIndex, setRoleIndex] = useState(0);
   const roles = ["Developer", "Editor", "Creator", "Designer"];
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (Hls.isSupported()) {
-      const hls = new Hls();
-      hls.loadSource(HLS_SRC);
-      hls.attachMedia(video);
-      return () => hls.destroy();
-    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      video.src = HLS_SRC;
-    }
-  }, []);
 
   useEffect(() => {
     const id = setInterval(() => setRoleIndex((i) => (i + 1) % roles.length), 2000);
@@ -480,21 +467,8 @@ const About = () => (
 
 // ============ Contact / Footer ============
 const ContactFooter = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoRef = useHlsVideo(HLS_SRC);
   const marqueeRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (Hls.isSupported()) {
-      const hls = new Hls();
-      hls.loadSource(HLS_SRC);
-      hls.attachMedia(video);
-      return () => hls.destroy();
-    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      video.src = HLS_SRC;
-    }
-  }, []);
 
   useEffect(() => {
     if (!marqueeRef.current) return;

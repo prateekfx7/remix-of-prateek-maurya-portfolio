@@ -1,6 +1,7 @@
 import { Moon, Sun } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
+import { EASE_OUT } from "@/lib/animations";
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
@@ -26,7 +27,7 @@ export function ThemeToggle() {
             initial={{ rotate: -90, scale: 0, opacity: 0 }}
             animate={{ rotate: 0, scale: 1, opacity: 1 }}
             exit={{ rotate: 90, scale: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.3, ease: EASE_OUT }}
           >
             <Moon className="w-5 h-5 text-foreground" />
           </motion.div>
@@ -36,7 +37,7 @@ export function ThemeToggle() {
             initial={{ rotate: 90, scale: 0, opacity: 0 }}
             animate={{ rotate: 0, scale: 1, opacity: 1 }}
             exit={{ rotate: -90, scale: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.3, ease: EASE_OUT }}
           >
             <Sun className="w-5 h-5 text-foreground" />
           </motion.div>
