@@ -1,24 +1,10 @@
-import Navbar from "@/components/Navbar";
+import { PageLayout } from "@/components/layout/PageLayout";
 import Projects from "@/components/sections/Projects";
-import Footer from "@/components/sections/Footer";
-import { motion } from "framer-motion";
 
-const ProjectsPage = () => {
-  return (
-    <motion.div 
-      className="min-h-screen bg-background overflow-x-hidden"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <Navbar />
-      <main className="pt-20">
-        <Projects />
-      </main>
-      <Footer />
-    </motion.div>
-  );
-};
+const ProjectsPage = () => (
+  <PageLayout>
+    <Projects />
+  </PageLayout>
+);
 
 export default ProjectsPage;

@@ -1,12 +1,16 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, ArrowUpRight } from "lucide-react";
-import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { useState } from "react";
 import projectShakti from "@/assets/project-shakti.png";
 import projectReels from "@/assets/project-reels.png";
 import projectAegis from "@/assets/project-aegis.png";
 import projectSheShield from "@/assets/project-sheshield.png";
+import { GrainOverlay } from "@/components/shared/GrainOverlay";
+import { Eyebrow } from "@/components/shared/Eyebrow";
+import { useSectionInView } from "@/hooks/use-section-in-view";
+import { EASE_OUT } from "@/lib/animations";
 
 const projects = [
   {
@@ -46,8 +50,7 @@ const projects = [
 const filters = ["All", "Web", "Video"];
 
 const Projects = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { ref, isInView } = useSectionInView();
   const [activeFilter, setActiveFilter] = useState("All");
 
   const filteredProjects = activeFilter === "All" 
@@ -56,26 +59,16 @@ const Projects = () => {
 
   return (
     <section id="projects" className="py-32 px-4 relative overflow-hidden">
-      {/* Grainy texture overlay */}
-      <div 
-        className="absolute inset-0 pointer-events-none z-10 opacity-[0.35] dark:opacity-[0.25]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-          backgroundRepeat: 'repeat',
-          mixBlendMode: 'overlay'
-        }}
-      />
+      <GrainOverlay />
       <div className="container max-w-6xl mx-auto" ref={ref}>
         <motion.div 
           className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.6, ease: EASE_OUT }}
         >
           <div>
-            <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6 border border-primary/20">
-              Featured Work
-            </span>
+            <Eyebrow>Featured Work</Eyebrow>
             <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground">
               Projects that <span className="text-primary italic">speak</span>
             </h2>
@@ -112,7 +105,7 @@ const Projects = () => {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.5, delay: index * 0.1, ease: EASE_OUT }}
             >
               <a href={project.link} target="_blank" rel="noopener noreferrer">
                 <Card className="group overflow-hidden border-border/50 hover:border-primary/30 transition-all duration-500 hover:shadow-elevated cursor-pointer">
@@ -125,7 +118,7 @@ const Projects = () => {
                       alt={project.title}
                       className="w-full h-56 object-cover"
                       whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.6, ease: EASE_OUT }}
                     />
                     <span className={`absolute top-4 left-4 z-20 px-3 py-1.5 rounded-full text-xs font-semibold ${
                       project.tag === "Web" 
@@ -167,7 +160,7 @@ const Projects = () => {
           className="text-center mt-12"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.6, delay: 0.5, ease: EASE_OUT }}
         >
           <Button variant="outline" size="lg" className="group">
             View All Projects

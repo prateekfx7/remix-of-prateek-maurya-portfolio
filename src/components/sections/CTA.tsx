@@ -1,51 +1,35 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Mail, Phone, Sparkles } from "lucide-react";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { HighlightGroup, HighlighterItem, Particles } from "@/components/ui/highlighter";
 import profilePhoto from "@/assets/profile-photo.png";
+import { GrainOverlay } from "@/components/shared/GrainOverlay";
+import { SectionHeading } from "@/components/shared/SectionHeading";
+import { useSectionInView } from "@/hooks/use-section-in-view";
+import { EASE_OUT } from "@/lib/animations";
 
 const CTA = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { ref, isInView } = useSectionInView();
 
   return (
     <section id="contact" className="py-32 px-4 relative overflow-hidden">
-      {/* Grainy texture overlay */}
-      <div 
-        className="absolute inset-0 pointer-events-none z-10 opacity-[0.35] dark:opacity-[0.25]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-          backgroundRepeat: 'repeat',
-          mixBlendMode: 'overlay'
-        }}
-      />
+      <GrainOverlay />
       <div className="container max-w-5xl mx-auto" ref={ref}>
-        <motion.div 
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6 border border-primary/20">
-            Get in Touch
-          </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-foreground mb-6">
-            Have a project
-            <br />
-            <span className="text-primary italic">in mind?</span>
-          </h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            Let's create something impactful together. I'm always excited to collaborate 
-            on new projects and help bring creative visions to life.
-          </p>
-        </motion.div>
+        <SectionHeading
+          eyebrow="Get in Touch"
+          title={<>Have a project<br /><span className="text-primary italic">in mind?</span></>}
+          description="Let's create something impactful together. I'm always excited to collaborate on new projects and help bring creative visions to life."
+          isInView={isInView}
+          className="mb-16"
+          titleClassName="lg:text-6xl"
+          descriptionClassName="md:text-xl max-w-xl leading-relaxed"
+        />
 
         <HighlightGroup className="group w-full">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.8, delay: 0.2, ease: EASE_OUT }}
           >
             <HighlighterItem>
               <div className="relative z-20 overflow-hidden rounded-3xl bg-card">

@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
+import { EASE_OUT } from "@/lib/animations";
 
 const navLinks = [
   { name: "About", href: "/about" },
@@ -36,7 +37,7 @@ const Navbar = () => {
       }`}
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.8, ease: EASE_OUT }}
     >
       <div className="container max-w-6xl mx-auto px-4">
         {/* Liquid Glass Container */}
@@ -192,7 +193,7 @@ const Navbar = () => {
               initial={{ opacity: 0, height: 0, scale: 0.95 }}
               animate={{ opacity: 1, height: "auto", scale: 1 }}
               exit={{ opacity: 0, height: 0, scale: 0.95 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.4, ease: EASE_OUT }}
             >
               <div
                 className="relative bg-card/60 backdrop-blur-2xl border border-border/30 rounded-2xl shadow-xl"

@@ -1,11 +1,12 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { User, Target, Zap } from "lucide-react";
 import profilePhoto from "@/assets/profile-photo.png";
+import { GrainOverlay } from "@/components/shared/GrainOverlay";
+import { useSectionInView } from "@/hooks/use-section-in-view";
+import { EASE_OUT } from "@/lib/animations";
 
 const About = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { ref, isInView } = useSectionInView();
 
   const features = [
     {
@@ -27,15 +28,7 @@ const About = () => {
 
   return (
     <section id="about" className="py-32 px-4 relative overflow-hidden">
-      {/* Grainy texture overlay */}
-      <div 
-        className="absolute inset-0 pointer-events-none z-10 opacity-[0.35] dark:opacity-[0.25]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-          backgroundRepeat: 'repeat',
-          mixBlendMode: 'overlay'
-        }}
-      />
+      <GrainOverlay />
       {/* Background elements */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-muted/30 to-transparent -z-10" />
       
@@ -46,7 +39,7 @@ const About = () => {
             className="relative"
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.8, ease: EASE_OUT }}
           >
             <div className="relative">
               <div className="bg-card rounded-3xl p-8 shadow-card border border-border/50">
@@ -72,7 +65,7 @@ const About = () => {
               className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6 border border-primary/20"
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.6, ease: EASE_OUT }}
             >
               About Me
             </motion.span>
@@ -81,7 +74,7 @@ const About = () => {
               className="text-4xl md:text-5xl font-display font-bold text-foreground mb-6 leading-tight"
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT }}
             >
               Crafting digital
               <br />
@@ -92,7 +85,7 @@ const About = () => {
               className="text-lg text-muted-foreground mb-8 leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.6, delay: 0.2, ease: EASE_OUT }}
             >
               Hi, I'm <span className="text-foreground font-semibold">Prateek Maurya</span>. 
               I specialize in building modern websites and editing engaging videos that are 
@@ -108,7 +101,7 @@ const About = () => {
                   className="flex items-start gap-4 p-4 rounded-2xl bg-card border border-border/50 hover:shadow-card transition-all duration-300"
                   initial={{ opacity: 0, x: 20 }}
                   animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1, ease: EASE_OUT }}
                   whileHover={{ x: 5 }}
                 >
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
