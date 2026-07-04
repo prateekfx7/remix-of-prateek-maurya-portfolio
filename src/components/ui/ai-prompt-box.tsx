@@ -3,6 +3,7 @@ import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowUp, Paperclip, Square, X, StopCircle, Mic, Globe, BrainCog, FolderCode } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "sonner";
 
 // Utility function for className merging
 const cn = (...classes: (string | undefined | null | false)[]) => classes.filter(Boolean).join(" ");
@@ -444,16 +445,17 @@ export const PromptInputBox = React.forwardRef((props: PromptInputBoxProps, ref:
 
   const processFile = (file: File) => {
     if (!isImageFile(file)) {
-      console.log("Only image files are allowed");
+      toast.error("Only image files are allowed.");
       return;
     }
     if (file.size > 10 * 1024 * 1024) {
-      console.log("File too large (max 10MB)");
+      toast.error("File too large (max 10MB).");
       return;
     }
     setFiles([file]);
     const reader = new FileReader();
     reader.onload = (e) => setFilePreviews({ [file.name]: e.target?.result as string });
+    reader.onerror = () => toast.error("Failed to read file.");
     reader.readAsDataURL(file);
   };
 

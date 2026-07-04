@@ -407,7 +407,13 @@ const Reels = () => (
               playsInline
               controls
               preload="metadata"
-              onMouseEnter={(e) => e.currentTarget.play().catch(() => {})}
+              onMouseEnter={(e) => {
+                e.currentTarget.play().catch((err) => {
+                  if (err.name !== "AbortError" && err.name !== "NotAllowedError") {
+                    console.error("Video playback failed:", err);
+                  }
+                });
+              }}
               onMouseLeave={(e) => {
                 e.currentTarget.pause();
                 e.currentTarget.currentTime = 0;

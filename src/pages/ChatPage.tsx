@@ -49,6 +49,12 @@ const ChatPage = () => {
     };
 
     try {
+      if (!import.meta.env.VITE_SUPABASE_URL) {
+        toast.error("Chat service is not configured.");
+        setIsLoading(false);
+        return;
+      }
+
       const response = await fetch(CHAT_URL, {
         method: "POST",
         headers: {
@@ -59,13 +65,19 @@ const ChatPage = () => {
       });
 
       if (!response.ok) {
-        const errorData = await response.json();
+        let errorMessage = "Failed to get response";
+        try {
+          const errorData = await response.json();
+          if (errorData.error) errorMessage = errorData.error;
+        } catch {
+          // response body wasn't valid JSON
+        }
         if (response.status === 429) {
           toast.error("Rate limit exceeded. Please wait a moment and try again.");
         } else if (response.status === 402) {
           toast.error("AI usage limit reached. Please add credits to continue.");
         } else {
-          toast.error(errorData.error || "Failed to get response");
+          toast.error(errorMessage);
         }
         setIsLoading(false);
         return;
