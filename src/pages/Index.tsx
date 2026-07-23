@@ -4,15 +4,13 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Hls from "hls.js";
 import { ArrowUpRight, Linkedin, Github, Instagram, Globe } from "lucide-react";
+import { Link } from "react-router-dom";
 
 import profilePhoto from "@/assets/profile-photo.png";
-import projectAegis from "@/assets/project-aegis.png";
-import projectShakti from "@/assets/project-shakti.png";
-import projectReels from "@/assets/project-reels.png";
-import projectCityMind from "@/assets/project-citymind.png";
-import projectSheShield from "@/assets/project-sheshield.png";
+import { projects } from "@/data/projects";
 
 gsap.registerPlugin(ScrollTrigger);
+
 
 const HLS_SRC = "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8";
 
