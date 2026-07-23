@@ -334,12 +334,12 @@ const Works = () => (
 
 // ============ Reels ============
 const reels = [
-  { src: "/videos/reel-nehr-szn.mp4", title: "Nehr SZN" },
-  { src: "/videos/reel-over-it.mp4", title: "Over It" },
-  { src: "/videos/reel-self-edit.mp4", title: "Self Edit" },
-  { src: "/videos/reel-naksha.mp4", title: "Naksha" },
-  { src: "/videos/reel-playback.mp4", title: "Playback" },
-  { src: "/videos/reel-extra.mp4", title: "Cut 06" },
+  { src: "/videos/reel-nehr-szn.mp4", title: "Nehr SZN", h: "h-[420px] md:h-[520px]" },
+  { src: "/videos/reel-over-it.mp4", title: "Over It", h: "h-[320px] md:h-[380px]" },
+  { src: "/videos/reel-self-edit.mp4", title: "Self Edit", h: "h-[380px] md:h-[460px]" },
+  { src: "/videos/reel-naksha.mp4", title: "Naksha", h: "h-[460px] md:h-[560px]" },
+  { src: "/videos/reel-playback.mp4", title: "Playback", h: "h-[340px] md:h-[400px]" },
+  { src: "/videos/reel-extra.mp4", title: "Cut 06", h: "h-[400px] md:h-[500px]" },
 ];
 
 const Reels = () => (
@@ -349,9 +349,9 @@ const Reels = () => (
         eyebrow="Video Edits"
         title="Reels &"
         italicWord="edits"
-        subtext="A reel of cuts — rhythm, color, type, and timing. Tap any to play with sound."
+        subtext="A Pinterest-style board of cuts — rhythm, color, type, and timing. Hover any tile to play with sound."
       />
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+      <div className="columns-2 md:columns-3 gap-4 md:gap-6 [column-fill:_balance]">
         {reels.map((r, i) => (
           <motion.div
             key={r.src}
@@ -359,21 +359,24 @@ const Reels = () => (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: i * 0.06 }}
-            className="group relative bg-portfolio-surface border border-portfolio-stroke rounded-2xl overflow-hidden aspect-[9/16] transition-transform duration-500 hover:scale-[1.02] hover:border-portfolio-text/30 hover:shadow-2xl hover:shadow-black/40"
+            className={`group relative mb-4 md:mb-6 break-inside-avoid bg-portfolio-surface border border-portfolio-stroke rounded-2xl overflow-hidden ${r.h} transition-transform duration-500 hover:scale-[1.02] hover:border-portfolio-text/30 hover:shadow-2xl hover:shadow-black/40`}
           >
             <video
               src={r.src}
               muted
               loop
               playsInline
-              controls
               preload="metadata"
-              onMouseEnter={(e) => e.currentTarget.play().catch(() => {})}
+              onMouseEnter={(e) => {
+                e.currentTarget.muted = false;
+                e.currentTarget.play().catch(() => {});
+              }}
               onMouseLeave={(e) => {
                 e.currentTarget.pause();
+                e.currentTarget.muted = true;
                 e.currentTarget.currentTime = 0;
               }}
-              className="w-full h-full object-cover bg-black"
+              className="w-full h-full object-cover bg-black cursor-pointer"
             />
             <div className="absolute top-3 left-3 text-[10px] text-portfolio-text/90 bg-portfolio-bg/60 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider pointer-events-none">
               {r.title}
@@ -387,6 +390,8 @@ const Reels = () => (
     </div>
   </section>
 );
+
+
 
 
 
