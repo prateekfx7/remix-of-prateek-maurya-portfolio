@@ -252,50 +252,9 @@ const Hero = () => {
 };
 
 // ============ Selected Works ============
-const projects = [
-  {
-    title: "Aegis",
-    tag: "Web",
-    image: projectAegis,
-    link: "https://aegis-prateekfx.vercel.app/",
-    span: "md:col-span-4",
-  },
-  {
-    title: "Shakti AI",
-    tag: "Web",
-    image: projectShakti,
-    link: "https://shaktiai.vercel.app/",
-    span: "md:col-span-4",
-  },
-  {
-    title: "CityMind AI",
-    tag: "Web",
-    image: projectCityMind,
-    link: "https://citymindaii.vercel.app/",
-    span: "md:col-span-4",
-  },
-  {
-    title: "SheShield Mesh",
-    tag: "Web",
-    image: projectSheShield,
-    link: "https://sheshieldmesh.vercel.app/",
-    span: "md:col-span-4",
-  },
-  {
-    title: "She Shield AI",
-    tag: "Web",
-    image: projectSheShield,
-    link: "https://sheshieldai.vercel.app/",
-    span: "md:col-span-4",
-  },
-  {
-    title: "Video Edits & Reels",
-    tag: "Video",
-    image: projectReels,
-    link: "#reels",
-    span: "md:col-span-4",
-  },
-];
+// (projects are imported from src/data/projects.ts)
+const worksSpans = ["md:col-span-6", "md:col-span-6", "md:col-span-4", "md:col-span-4", "md:col-span-4", "md:col-span-12"];
+
 
 const SectionHeader = ({ eyebrow, title, italicWord, subtext }: any) => (
   <motion.div
