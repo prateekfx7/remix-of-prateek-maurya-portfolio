@@ -232,9 +232,11 @@ const Hero = () => {
             muted
             loop
             playsInline
-            controls
-            className="w-full h-full object-contain bg-black"
+            onMouseEnter={(e) => { e.currentTarget.muted = false; }}
+            onMouseLeave={(e) => { e.currentTarget.muted = true; }}
+            className="w-full h-full object-contain bg-black cursor-pointer"
           />
+
           <div className="absolute top-3 left-3 text-[10px] text-portfolio-text/90 bg-portfolio-bg/60 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider">
             Intro
           </div>
