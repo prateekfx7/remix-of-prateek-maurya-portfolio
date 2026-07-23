@@ -286,42 +286,45 @@ const Works = () => (
       />
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6">
         {projects.map((p, i) => (
-          <motion.a
-            key={p.title}
-            href={p.link}
-            target={p.link.startsWith("#") ? undefined : "_blank"}
-            rel="noreferrer"
+          <motion.div
+            key={p.slug}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.7, delay: i * 0.08 }}
-            className={`group relative bg-portfolio-surface border border-portfolio-stroke rounded-3xl overflow-hidden aspect-[4/3] ${p.span}`}
+            className={worksSpans[i] ?? "md:col-span-4"}
           >
-            <img
-              src={p.image}
-              alt={p.title}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div
-              className="absolute inset-0 opacity-20 mix-blend-multiply pointer-events-none"
-              style={{
-                backgroundImage: "radial-gradient(circle, #000 1px, transparent 1px)",
-                backgroundSize: "4px 4px",
-              }}
-            />
-            <div className="absolute inset-0 bg-portfolio-bg/70 backdrop-blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-              <span className="relative">
-                <span className="absolute -inset-[2px] rounded-full accent-gradient" />
-                <span className="relative inline-flex items-center gap-2 bg-portfolio-text text-portfolio-bg rounded-full px-5 py-2 text-sm">
-                  View — <span className="font-instrument italic">{p.title}</span>
+            <Link
+              to={`/projects/${p.slug}`}
+              className="group relative block bg-portfolio-surface border border-portfolio-stroke rounded-3xl overflow-hidden aspect-[4/3]"
+            >
+              <img
+                src={p.image}
+                alt={p.title}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div
+                className="absolute inset-0 opacity-20 mix-blend-multiply pointer-events-none"
+                style={{
+                  backgroundImage: "radial-gradient(circle, #000 1px, transparent 1px)",
+                  backgroundSize: "4px 4px",
+                }}
+              />
+              <div className="absolute inset-0 bg-portfolio-bg/70 backdrop-blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <span className="relative">
+                  <span className="absolute -inset-[2px] rounded-full accent-gradient" />
+                  <span className="relative inline-flex items-center gap-2 bg-portfolio-text text-portfolio-bg rounded-full px-5 py-2 text-sm">
+                    View — <span className="font-instrument italic">{p.title}</span>
+                  </span>
                 </span>
-              </span>
-            </div>
-            <div className="absolute top-4 left-4 text-xs text-portfolio-text/90 bg-portfolio-bg/50 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider">
-              {p.tag}
-            </div>
-          </motion.a>
+              </div>
+              <div className="absolute top-4 left-4 text-xs text-portfolio-text/90 bg-portfolio-bg/50 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider">
+                {p.tag}
+              </div>
+            </Link>
+          </motion.div>
         ))}
+
       </div>
     </div>
   </section>
