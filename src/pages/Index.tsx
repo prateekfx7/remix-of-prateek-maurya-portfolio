@@ -4,15 +4,13 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Hls from "hls.js";
 import { ArrowUpRight, Linkedin, Github, Instagram, Globe } from "lucide-react";
+import { Link } from "react-router-dom";
 
 import profilePhoto from "@/assets/profile-photo.png";
-import projectAegis from "@/assets/project-aegis.png";
-import projectShakti from "@/assets/project-shakti.png";
-import projectReels from "@/assets/project-reels.png";
-import projectCityMind from "@/assets/project-citymind.png";
-import projectSheShield from "@/assets/project-sheshield.png";
+import { projects } from "@/data/projects";
 
 gsap.registerPlugin(ScrollTrigger);
+
 
 const HLS_SRC = "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8";
 
@@ -234,9 +232,11 @@ const Hero = () => {
             muted
             loop
             playsInline
-            controls
-            className="w-full h-full object-contain bg-black"
+            onMouseEnter={(e) => { e.currentTarget.muted = false; }}
+            onMouseLeave={(e) => { e.currentTarget.muted = true; }}
+            className="w-full h-full object-contain bg-black cursor-pointer"
           />
+
           <div className="absolute top-3 left-3 text-[10px] text-portfolio-text/90 bg-portfolio-bg/60 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider">
             Intro
           </div>
@@ -254,50 +254,9 @@ const Hero = () => {
 };
 
 // ============ Selected Works ============
-const projects = [
-  {
-    title: "Aegis",
-    tag: "Web",
-    image: projectAegis,
-    link: "https://aegis-prateekfx.vercel.app/",
-    span: "md:col-span-4",
-  },
-  {
-    title: "Shakti AI",
-    tag: "Web",
-    image: projectShakti,
-    link: "https://shaktiai.vercel.app/",
-    span: "md:col-span-4",
-  },
-  {
-    title: "CityMind AI",
-    tag: "Web",
-    image: projectCityMind,
-    link: "https://citymindaii.vercel.app/",
-    span: "md:col-span-4",
-  },
-  {
-    title: "SheShield Mesh",
-    tag: "Web",
-    image: projectSheShield,
-    link: "https://sheshieldmesh.vercel.app/",
-    span: "md:col-span-4",
-  },
-  {
-    title: "She Shield AI",
-    tag: "Web",
-    image: projectSheShield,
-    link: "https://sheshieldai.vercel.app/",
-    span: "md:col-span-4",
-  },
-  {
-    title: "Video Edits & Reels",
-    tag: "Video",
-    image: projectReels,
-    link: "#reels",
-    span: "md:col-span-4",
-  },
-];
+// (projects are imported from src/data/projects.ts)
+const worksSpans = ["md:col-span-6", "md:col-span-6", "md:col-span-4", "md:col-span-4", "md:col-span-4", "md:col-span-12"];
+
 
 const SectionHeader = ({ eyebrow, title, italicWord, subtext }: any) => (
   <motion.div
@@ -329,42 +288,45 @@ const Works = () => (
       />
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6">
         {projects.map((p, i) => (
-          <motion.a
-            key={p.title}
-            href={p.link}
-            target={p.link.startsWith("#") ? undefined : "_blank"}
-            rel="noreferrer"
+          <motion.div
+            key={p.slug}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.7, delay: i * 0.08 }}
-            className={`group relative bg-portfolio-surface border border-portfolio-stroke rounded-3xl overflow-hidden aspect-[4/3] ${p.span}`}
+            className={worksSpans[i] ?? "md:col-span-4"}
           >
-            <img
-              src={p.image}
-              alt={p.title}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div
-              className="absolute inset-0 opacity-20 mix-blend-multiply pointer-events-none"
-              style={{
-                backgroundImage: "radial-gradient(circle, #000 1px, transparent 1px)",
-                backgroundSize: "4px 4px",
-              }}
-            />
-            <div className="absolute inset-0 bg-portfolio-bg/70 backdrop-blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-              <span className="relative">
-                <span className="absolute -inset-[2px] rounded-full accent-gradient" />
-                <span className="relative inline-flex items-center gap-2 bg-portfolio-text text-portfolio-bg rounded-full px-5 py-2 text-sm">
-                  View — <span className="font-instrument italic">{p.title}</span>
+            <Link
+              to={`/projects/${p.slug}`}
+              className="group relative block bg-portfolio-surface border border-portfolio-stroke rounded-3xl overflow-hidden aspect-[4/3]"
+            >
+              <img
+                src={p.image}
+                alt={p.title}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div
+                className="absolute inset-0 opacity-20 mix-blend-multiply pointer-events-none"
+                style={{
+                  backgroundImage: "radial-gradient(circle, #000 1px, transparent 1px)",
+                  backgroundSize: "4px 4px",
+                }}
+              />
+              <div className="absolute inset-0 bg-portfolio-bg/70 backdrop-blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <span className="relative">
+                  <span className="absolute -inset-[2px] rounded-full accent-gradient" />
+                  <span className="relative inline-flex items-center gap-2 bg-portfolio-text text-portfolio-bg rounded-full px-5 py-2 text-sm">
+                    View — <span className="font-instrument italic">{p.title}</span>
+                  </span>
                 </span>
-              </span>
-            </div>
-            <div className="absolute top-4 left-4 text-xs text-portfolio-text/90 bg-portfolio-bg/50 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider">
-              {p.tag}
-            </div>
-          </motion.a>
+              </div>
+              <div className="absolute top-4 left-4 text-xs text-portfolio-text/90 bg-portfolio-bg/50 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider">
+                {p.tag}
+              </div>
+            </Link>
+          </motion.div>
         ))}
+
       </div>
     </div>
   </section>
@@ -372,12 +334,12 @@ const Works = () => (
 
 // ============ Reels ============
 const reels = [
-  { src: "/videos/reel-nehr-szn.mp4", title: "Nehr SZN" },
-  { src: "/videos/reel-over-it.mp4", title: "Over It" },
-  { src: "/videos/reel-self-edit.mp4", title: "Self Edit" },
-  { src: "/videos/reel-naksha.mp4", title: "Naksha" },
-  { src: "/videos/reel-playback.mp4", title: "Playback" },
-  { src: "/videos/reel-extra.mp4", title: "Cut 06" },
+  { src: "/videos/reel-nehr-szn.mp4", title: "Nehr SZN", h: "h-[420px] md:h-[520px]" },
+  { src: "/videos/reel-over-it.mp4", title: "Over It", h: "h-[320px] md:h-[380px]" },
+  { src: "/videos/reel-self-edit.mp4", title: "Self Edit", h: "h-[380px] md:h-[460px]" },
+  { src: "/videos/reel-naksha.mp4", title: "Naksha", h: "h-[460px] md:h-[560px]" },
+  { src: "/videos/reel-playback.mp4", title: "Playback", h: "h-[340px] md:h-[400px]" },
+  { src: "/videos/reel-extra.mp4", title: "Cut 06", h: "h-[400px] md:h-[500px]" },
 ];
 
 const Reels = () => (
@@ -387,9 +349,9 @@ const Reels = () => (
         eyebrow="Video Edits"
         title="Reels &"
         italicWord="edits"
-        subtext="A reel of cuts — rhythm, color, type, and timing. Tap any to play with sound."
+        subtext="A Pinterest-style board of cuts — rhythm, color, type, and timing. Hover any tile to play with sound."
       />
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+      <div className="columns-2 md:columns-3 gap-4 md:gap-6 [column-fill:_balance]">
         {reels.map((r, i) => (
           <motion.div
             key={r.src}
@@ -397,21 +359,24 @@ const Reels = () => (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: i * 0.06 }}
-            className="group relative bg-portfolio-surface border border-portfolio-stroke rounded-2xl overflow-hidden aspect-[9/16] transition-transform duration-500 hover:scale-[1.02] hover:border-portfolio-text/30 hover:shadow-2xl hover:shadow-black/40"
+            className={`group relative mb-4 md:mb-6 break-inside-avoid bg-portfolio-surface border border-portfolio-stroke rounded-2xl overflow-hidden ${r.h} transition-transform duration-500 hover:scale-[1.02] hover:border-portfolio-text/30 hover:shadow-2xl hover:shadow-black/40`}
           >
             <video
               src={r.src}
               muted
               loop
               playsInline
-              controls
               preload="metadata"
-              onMouseEnter={(e) => e.currentTarget.play().catch(() => {})}
+              onMouseEnter={(e) => {
+                e.currentTarget.muted = false;
+                e.currentTarget.play().catch(() => {});
+              }}
               onMouseLeave={(e) => {
                 e.currentTarget.pause();
+                e.currentTarget.muted = true;
                 e.currentTarget.currentTime = 0;
               }}
-              className="w-full h-full object-cover bg-black"
+              className="w-full h-full object-cover bg-black cursor-pointer"
             />
             <div className="absolute top-3 left-3 text-[10px] text-portfolio-text/90 bg-portfolio-bg/60 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider pointer-events-none">
               {r.title}
@@ -425,6 +390,8 @@ const Reels = () => (
     </div>
   </section>
 );
+
+
 
 
 
