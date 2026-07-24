@@ -332,12 +332,12 @@ const Works = () => (
 
 // ============ Reels ============
 const reels = [
-  { src: "/videos/reel-nehr-szn.mp4", title: "Nehr SZN", h: "h-[420px] md:h-[520px]" },
-  { src: "/videos/reel-over-it.mp4", title: "Over It", h: "h-[320px] md:h-[380px]" },
-  { src: "/videos/reel-self-edit.mp4", title: "Self Edit", h: "h-[380px] md:h-[460px]" },
-  { src: "/videos/reel-naksha.mp4", title: "Naksha", h: "h-[460px] md:h-[560px]" },
-  { src: "/videos/reel-playback.mp4", title: "Playback", h: "h-[340px] md:h-[400px]" },
-  { src: "/videos/reel-extra.mp4", title: "Cut 06", h: "h-[400px] md:h-[500px]" },
+  { src: "/videos/reel-nehr-szn.mp4", title: "Nehr SZN" },
+  { src: "/videos/reel-over-it.mp4", title: "Over It" },
+  { src: "/videos/reel-self-edit.mp4", title: "Self Edit" },
+  { src: "/videos/reel-naksha.mp4", title: "Naksha" },
+  { src: "/videos/reel-playback.mp4", title: "Playback" },
+  { src: "/videos/reel-extra.mp4", title: "Cut 06" },
 ];
 
 const Reels = () => (
@@ -357,7 +357,7 @@ const Reels = () => (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: i * 0.06 }}
-            className={`group relative mb-4 md:mb-6 break-inside-avoid bg-portfolio-surface border border-portfolio-stroke rounded-2xl overflow-hidden ${r.h} transition-transform duration-500 hover:scale-[1.02] hover:border-portfolio-text/30 hover:shadow-2xl hover:shadow-black/40`}
+            className="group relative mb-4 md:mb-6 break-inside-avoid bg-portfolio-surface border border-portfolio-stroke rounded-2xl overflow-hidden transition-transform duration-500 hover:scale-[1.02] hover:border-portfolio-text/30 hover:shadow-2xl hover:shadow-black/40"
           >
             <video
               src={r.src}
@@ -365,6 +365,12 @@ const Reels = () => (
               loop
               playsInline
               preload="metadata"
+              onLoadedMetadata={(e) => {
+                const v = e.currentTarget;
+                if (v.videoWidth && v.videoHeight) {
+                  v.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`;
+                }
+              }}
               onMouseEnter={(e) => {
                 e.currentTarget.muted = false;
                 e.currentTarget.play().catch(() => {});
@@ -374,7 +380,7 @@ const Reels = () => (
                 e.currentTarget.muted = true;
                 e.currentTarget.currentTime = 0;
               }}
-              className="w-full h-full object-cover bg-black cursor-pointer"
+              className="w-full h-auto object-contain bg-black cursor-pointer block"
             />
             <div className="absolute top-3 left-3 text-[10px] text-portfolio-text/90 bg-portfolio-bg/60 backdrop-blur rounded-full px-3 py-1 uppercase tracking-wider pointer-events-none">
               {r.title}
