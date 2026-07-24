@@ -207,15 +207,17 @@ const Hero = () => {
         <div className="blur-in inline-flex flex-wrap justify-center gap-4 mb-12">
           <a
             href="#work"
-            className="px-8 py-3 rounded-full bg-gradient-to-b from-blue-500 to-blue-600 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400 hover:shadow-xl hover:shadow-blue-500/30 transition duration-200"
+            className="group relative overflow-hidden px-8 py-3 rounded-full bg-gradient-to-b from-blue-500 to-blue-600 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400 shadow-lg shadow-blue-500/20 hover:shadow-xl hover:shadow-blue-500/40 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-200"
           >
-            See Works
+            <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:translate-x-full transition-transform duration-700 ease-out" />
+            <span className="relative inline-flex items-center gap-1.5">See Works</span>
           </a>
           <a
             href="#contact"
-            className="px-8 py-3 rounded-full bg-gradient-to-b from-blue-500 to-blue-600 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400 hover:shadow-xl hover:shadow-blue-500/30 transition duration-200"
+            className="group relative overflow-hidden px-8 py-3 rounded-full bg-gradient-to-b from-blue-500 to-blue-600 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400 shadow-lg shadow-blue-500/20 hover:shadow-xl hover:shadow-blue-500/40 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-200"
           >
-            Reach out →
+            <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:translate-x-full transition-transform duration-700 ease-out" />
+            <span className="relative inline-flex items-center gap-1.5">Reach out <span className="transition-transform duration-200 group-hover:translate-x-1">→</span></span>
           </a>
         </div>
         <motion.div
