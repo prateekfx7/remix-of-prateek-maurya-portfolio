@@ -1,39 +1,11 @@
-import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { projectBySlug, projects } from "@/data/projects";
 
 const ProjectDetail = () => {
   const { slug = "" } = useParams();
   const project = projectBySlug(slug);
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const [muted, setMuted] = useState(false);
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.volume = 0.35;
-    const tryPlay = () => audio.play().catch(() => {});
-    tryPlay();
-    // Fallback: play on first user interaction if autoplay blocked
-    const onFirst = () => {
-      tryPlay();
-      window.removeEventListener("pointerdown", onFirst);
-      window.removeEventListener("keydown", onFirst);
-    };
-    window.addEventListener("pointerdown", onFirst);
-    window.addEventListener("keydown", onFirst);
-    return () => {
-      audio.pause();
-      window.removeEventListener("pointerdown", onFirst);
-      window.removeEventListener("keydown", onFirst);
-    };
-  }, [slug]);
-
-  useEffect(() => {
-    if (audioRef.current) audioRef.current.muted = muted;
-  }, [muted]);
 
   if (!project) {
     return (
@@ -50,25 +22,16 @@ const ProjectDetail = () => {
 
   return (
     <div className="min-h-screen bg-portfolio-bg text-portfolio-text font-body antialiased">
-      <audio ref={audioRef} src="/audio/double-take.webm" loop autoPlay />
-
       {/* Top bar */}
-      <div className="fixed top-4 left-0 right-0 z-50 px-4 flex items-center justify-between max-w-[1200px] mx-auto">
+      <div className="fixed top-4 left-0 right-0 z-50 px-4 flex items-center max-w-[1200px] mx-auto">
         <Link
           to="/"
           className="inline-flex items-center gap-2 rounded-full bg-portfolio-surface/80 border border-portfolio-stroke backdrop-blur px-4 py-2 text-sm hover:text-portfolio-text text-portfolio-muted transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back
         </Link>
-        <button
-          onClick={() => setMuted((m) => !m)}
-          className="inline-flex items-center gap-2 rounded-full bg-portfolio-surface/80 border border-portfolio-stroke backdrop-blur px-4 py-2 text-sm text-portfolio-muted hover:text-portfolio-text transition-colors"
-          aria-label={muted ? "Unmute background music" : "Mute background music"}
-        >
-          {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-          {muted ? "Music off" : "Music on"}
-        </button>
       </div>
+
 
       {/* Hero */}
       <section className="pt-28 pb-12 px-6 md:px-10 lg:px-16 max-w-[1200px] mx-auto">
