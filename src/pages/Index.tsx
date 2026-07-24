@@ -207,16 +207,14 @@ const Hero = () => {
         <div className="blur-in inline-flex flex-wrap justify-center gap-4 mb-12">
           <a
             href="#work"
-            className="rounded-full text-sm px-7 py-3.5 bg-portfolio-text text-portfolio-bg hover:bg-portfolio-bg hover:text-portfolio-text transition-all hover:scale-105 relative group"
+            className="px-8 py-3 rounded-full bg-gradient-to-b from-blue-500 to-blue-600 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400 hover:shadow-xl hover:shadow-blue-500/30 transition duration-200"
           >
-            <span className="absolute -inset-[2px] rounded-full accent-gradient opacity-0 group-hover:opacity-100 -z-10 transition-opacity" />
             See Works
           </a>
           <a
             href="#contact"
-            className="rounded-full text-sm px-7 py-3.5 border-2 border-portfolio-stroke bg-portfolio-bg text-portfolio-text hover:border-transparent transition-all hover:scale-105 relative group"
+            className="px-8 py-3 rounded-full bg-gradient-to-b from-blue-500 to-blue-600 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400 hover:shadow-xl hover:shadow-blue-500/30 transition duration-200"
           >
-            <span className="absolute -inset-[2px] rounded-full accent-gradient opacity-0 group-hover:opacity-100 -z-10 transition-opacity" />
             Reach out →
           </a>
         </div>
