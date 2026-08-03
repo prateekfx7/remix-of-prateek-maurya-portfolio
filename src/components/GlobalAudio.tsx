@@ -9,22 +9,48 @@ export function GlobalAudio() {
     audio.volume = 0.35;
     audio.muted = false;
 
-    const tryPlay = () => audio.play().catch(() => {});
+    let done = false;
+
+    const cleanup = () => {
+      events.forEach((e) => window.removeEventListener(e, onGesture));
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+
+    const tryPlay = () => {
+      const p = audio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          done = true;
+          cleanup();
+        }).catch(() => {});
+      }
+    };
+
+    const onGesture = () => {
+      if (done) return;
+      tryPlay();
+    };
+
+    const onVisible = () => {
+      if (!done && document.visibilityState === "visible") tryPlay();
+    };
+
+    // Mobile browsers require a user gesture — keep listening until playback starts.
+    const events = ["pointerdown", "touchstart", "touchend", "click", "keydown", "scroll"] as const;
+    events.forEach((e) =>
+      window.addEventListener(e, onGesture, { passive: true } as AddEventListenerOptions)
+    );
+    document.addEventListener("visibilitychange", onVisible);
+
     tryPlay();
 
-    const onFirst = () => {
-      tryPlay();
-      window.removeEventListener("pointerdown", onFirst);
-      window.removeEventListener("keydown", onFirst);
-    };
-    window.addEventListener("pointerdown", onFirst);
-    window.addEventListener("keydown", onFirst);
-
-    return () => {
-      window.removeEventListener("pointerdown", onFirst);
-      window.removeEventListener("keydown", onFirst);
-    };
+    return cleanup;
   }, []);
 
-  return <audio ref={audioRef} src="/audio/double-take.webm" loop autoPlay />;
+  return (
+    <audio ref={audioRef} loop autoPlay playsInline preload="auto">
+      <source src="/audio/double-take.m4a" type="audio/mp4" />
+      <source src="/audio/double-take.webm" type="audio/webm" />
+    </audio>
+  );
 }
