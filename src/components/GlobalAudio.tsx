@@ -48,7 +48,7 @@ export function GlobalAudio() {
   }, []);
 
   return (
-    <audio ref={audioRef} loop autoPlay playsInline preload="auto">
+    <audio ref={audioRef} loop autoPlay preload="auto">
       <source src="/audio/double-take.m4a" type="audio/mp4" />
       <source src="/audio/double-take.webm" type="audio/webm" />
     </audio>
