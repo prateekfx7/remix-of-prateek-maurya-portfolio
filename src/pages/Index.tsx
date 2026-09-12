@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 
 import profilePhoto from "@/assets/profile-photo.png";
 import { projects } from "@/data/projects";
+import { CommercialShowcase } from "@/components/sections/CommercialShowcase";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -254,8 +255,17 @@ const Hero = () => {
 };
 
 // ============ Selected Works ============
-// (projects are imported from src/data/projects.ts)
-const worksSpans = ["md:col-span-6", "md:col-span-6", "md:col-span-4", "md:col-span-4", "md:col-span-4", "md:col-span-12"];
+const worksSpans = [
+  "md:col-span-6",
+  "md:col-span-6",
+  "md:col-span-6",
+  "md:col-span-6",
+  "md:col-span-4",
+  "md:col-span-4",
+  "md:col-span-4",
+  "md:col-span-6",
+  "md:col-span-6",
+];
 
 
 const SectionHeader = ({ eyebrow, title, italicWord, subtext }: any) => (
@@ -550,6 +560,7 @@ const Index = () => {
       <Navbar />
       <Hero />
       <Works />
+      <CommercialShowcase />
       <Reels />
       <About />
       <ContactFooter />

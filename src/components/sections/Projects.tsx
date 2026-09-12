@@ -1,47 +1,10 @@
+import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, ArrowUpRight } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import projectShakti from "@/assets/project-shakti.png";
-import projectReels from "@/assets/project-reels.png";
-import projectAegis from "@/assets/project-aegis.png";
-import projectSheShield from "@/assets/project-sheshield.png";
-
-const projects = [
-  {
-    title: "Aegis",
-    description: "AI-powered predictive intelligence for secure, air-gapped MPLS and enterprise networks.",
-    tag: "Web",
-    image: projectAegis,
-    color: "from-cyan-500/20 to-blue-500/20",
-    link: "https://aegis-prateekfx.vercel.app/"
-  },
-  {
-    title: "Shakti AI",
-    description: "AI-powered platform with modern design and seamless user experience.",
-    tag: "Web",
-    image: projectShakti,
-    color: "from-violet-500/20 to-indigo-500/20",
-    link: "https://shaktiai.vercel.app/"
-  },
-  {
-    title: "SheShield Mesh",
-    description: "Offline-first safety mesh network that keeps emergency SOS alerts alive without internet.",
-    tag: "Web",
-    image: projectSheShield,
-    color: "from-purple-500/20 to-indigo-500/20",
-    link: "https://sheshieldmesh.vercel.app/"
-  },
-  {
-    title: "Video Edits & Reels",
-    description: "Professional video editing, motion graphics, and social media content.",
-    tag: "Video",
-    image: projectReels,
-    color: "from-pink-500/20 to-rose-500/20",
-    link: "https://www.instagram.com/prateek.fx/"
-  },
-];
+import { projects } from "@/data/projects";
 
 const filters = ["All", "Web", "Video"];
 
@@ -107,18 +70,18 @@ const Projects = () => {
         >
           {filteredProjects.map((project, index) => (
             <motion.div
-              key={project.title}
+              key={project.slug || project.title}
               layout
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
-              <a href={project.link} target="_blank" rel="noopener noreferrer">
+              <Link to={`/projects/${project.slug}`}>
                 <Card className="group overflow-hidden border-border/50 hover:border-primary/30 transition-all duration-500 hover:shadow-elevated cursor-pointer">
                   <div className="relative overflow-hidden">
                     <motion.div 
-                      className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10`}
+                      className={`absolute inset-0 bg-gradient-to-br ${project.color || 'from-primary/20 to-primary/10'} opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10`}
                     />
                     <motion.img
                       src={project.image}
@@ -158,7 +121,7 @@ const Projects = () => {
                     </p>
                   </CardContent>
                 </Card>
-              </a>
+              </Link>
             </motion.div>
           ))}
         </motion.div>
@@ -169,9 +132,11 @@ const Projects = () => {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Button variant="outline" size="lg" className="group">
-            View All Projects
-            <ExternalLink className="ml-2 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+          <Button variant="outline" size="lg" className="group" asChild>
+            <a href="/#contact">
+              Start a Project
+              <ExternalLink className="ml-2 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
           </Button>
         </motion.div>
       </div>
